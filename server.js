@@ -610,7 +610,7 @@ function getAdminHTML(ASSET_BASE) {
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>Thuộc Cô Ba · Admin</title>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
 <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
 <style>
 /* ====================== ADMIN v7 — Dashboard sáng, chủ đạo CAM ====================== */
@@ -966,11 +966,6 @@ th.sortable i{font-style:normal;font-size:10px;color:var(--primary2)}
 .cap-host{position:absolute;left:-12000px;top:0;width:640px;pointer-events:none}
 .cap-card{width:640px;background:#fff}
 
-#loginBox{max-width:400px;margin:14vh auto;background:#fff;border:1px solid var(--line);border-radius:22px;padding:34px;box-shadow:0 24px 60px rgba(59,13,20,.18)}
-#loginBox h1{margin:0 0 8px;font-size:22px;color:var(--primary);font-weight:800}
-#loginBox p{color:var(--muted);font-size:13px;margin:0}
-#loginBox input{width:100%;margin:18px 0 12px}
-#loginBox button{width:100%;background:linear-gradient(135deg,var(--primary2),var(--primary));color:#fff;font-weight:800;padding:12px}
 .err{color:var(--bad);font-size:13px;margin-top:8px}
 .banner-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
 .banner-card{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fff;min-height:120px;position:relative}
@@ -996,6 +991,78 @@ th.sortable i{font-style:normal;font-size:10px;color:var(--primary2)}
   #bulkBar{bottom:78px}
 }
 @media(max-width:640px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}.kan{grid-template-columns:1fr}.hero .big{font-size:38px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.me span{display:none}.minis{grid-template-columns:1fr 1fr 1fr}}
+
+
+/* ====================== LOGIN v9 ====================== */
+#loginBox{max-width:none;margin:0;padding:0;border:none;border-radius:0;box-shadow:none;background:linear-gradient(135deg,#fff9f4 0%,#ffeadb 52%,#ffd7b8 100%);
+  position:relative;min-height:100vh;display:grid;grid-template-columns:1.12fr .88fr;overflow:hidden;font-family:'Inter','Be Vietnam Pro',system-ui,sans-serif;color:#1c1209}
+.lg-blob{position:absolute;border-radius:50%;pointer-events:none;filter:blur(2px)}
+.lg-blob.b1{width:380px;height:380px;left:-110px;top:70px;background:radial-gradient(circle,rgba(255,255,255,.85),rgba(255,255,255,.25) 70%)}
+.lg-blob.b2{width:340px;height:340px;left:34%;bottom:-130px;background:radial-gradient(circle,rgba(255,255,255,.75),rgba(255,255,255,.1) 72%)}
+.lg-blob.b3{width:520px;height:520px;right:-180px;top:-160px;background:radial-gradient(circle,rgba(251,146,60,.38),rgba(251,146,60,0) 70%)}
+.lg-sys{position:absolute;top:26px;right:34px;z-index:5;display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.85);border:1px solid #f4d8c0;border-radius:999px;padding:7px 14px;font-size:12px;font-weight:600;color:#6b4a30;backdrop-filter:blur(6px)}
+.lg-sys i{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.22)}
+.lg-left{position:relative;z-index:2;padding:30px 56px 26px 60px;display:flex;flex-direction:column;justify-content:space-between;min-height:100vh}
+.lg-brand{display:flex;align-items:center;gap:12px}
+.lg-logo{width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,#fb923c,#ea580c);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 22px -8px rgba(234,88,12,.7);flex-shrink:0;overflow:hidden}
+.lg-logo svg{width:22px;height:22px}
+.lg-logo img{width:100%;height:100%;object-fit:contain;background:#fff;display:block}
+.lg-logo.big{width:62px;height:62px;border-radius:18px;margin:0 auto 14px}
+.lg-logo.big svg{width:30px;height:30px}
+.lg-brand b{display:block;font-size:16px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.lg-brand span{font-size:11px;color:#8a6f5d;font-weight:500}
+.lg-hero{max-width:640px;padding:30px 0}
+.lg-pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.8);border:1px solid #f6d6bd;border-radius:999px;padding:6px 14px;font-size:12px;font-weight:600;color:#c2410c;margin-bottom:26px}
+.lg-pill svg{width:14px;height:14px}
+.lg-hero h2{all:unset;display:block;font-size:clamp(38px,4.6vw,66px);font-weight:800;letter-spacing:-.045em;line-height:1.04;color:#14100b}
+.lg-hero h2 em{font-style:normal;color:#f26a1b;display:block}
+.lg-hero p{display:block;margin-top:22px;max-width:520px;font-size:15.5px;line-height:1.65;color:#6f5a49;font-weight:400}
+.lg-feats{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+.lg-feats div{width:150px;background:rgba(255,255,255,.78);border:1px solid rgba(250,224,204,.9);border-radius:16px;padding:14px 14px 15px;font-size:12.5px;font-weight:600;line-height:1.4;color:#3a2a1c;box-shadow:0 10px 28px -16px rgba(124,45,18,.35);backdrop-filter:blur(6px)}
+.lg-feats span{display:flex;width:32px;height:32px;border-radius:10px;background:#fff1e4;color:#ea580c;align-items:center;justify-content:center;margin-bottom:12px}
+.lg-feats svg{width:18px;height:18px}
+.lg-foot{font-size:12px;color:#9a8270}
+.lg-right{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:70px 40px 30px}
+.lg-card-wrap{position:relative;width:100%;max-width:450px}
+.lg-tilt{position:absolute;right:-26px;top:-34px;width:96px;height:96px;border-radius:26px;background:linear-gradient(135deg,#fdba74,#f97316);transform:rotate(12deg);opacity:.85;box-shadow:0 18px 36px -12px rgba(249,115,22,.55)}
+.lg-card{position:relative;background:rgba(255,255,255,.88);border:1px solid rgba(255,255,255,.95);border-radius:28px;padding:34px 34px 24px;box-shadow:0 40px 80px -30px rgba(154,52,18,.45),0 2px 0 rgba(255,255,255,.9) inset;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.lg-card h3{all:unset;display:block;text-align:center;font-size:21px;font-weight:800;letter-spacing:-.03em}
+.lg-sub{display:block;text-align:center;font-size:12.5px;color:#8a7260;margin:6px 0 26px;font-weight:500}
+.lg-card label{display:block;font-size:12.5px;font-weight:700;color:#2b1c10;margin:0 0 7px}
+.lg-field{position:relative;margin-bottom:16px}
+.lg-field>svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:#b8a08c;pointer-events:none}
+#loginBox .lg-field input{width:100%;margin:0;padding:14px 46px 14px 44px;border-radius:14px;background:#fff6ee;border:1.5px solid transparent;font-size:14px;font-family:inherit;color:#1c1209;outline:none;transition:all .15s}
+#loginBox .lg-field input::placeholder{color:#b5a291}
+#loginBox .lg-field input:focus{background:#fff;border-color:#fb923c;box-shadow:0 0 0 4px rgba(249,115,22,.14)}
+.lg-eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:38px;height:38px;padding:0;border-radius:10px;background:none;color:#a98f7a;display:flex;align-items:center;justify-content:center}
+.lg-eye:hover{background:#ffeedd;color:#ea580c}
+.lg-eye svg{width:19px;height:19px}
+.lg-row{display:flex;justify-content:space-between;align-items:center;margin:2px 0 20px}
+.lg-chk{display:inline-flex!important;align-items:center;gap:9px;font-size:12.5px!important;font-weight:500!important;color:#5c4636!important;margin:0!important;cursor:pointer}
+.lg-chk input{position:absolute;opacity:0;width:0;height:0}
+.lg-chk i{width:18px;height:18px;border-radius:5px;border:1.5px solid #e2c9b2;background:#fff;display:inline-flex;align-items:center;justify-content:center;color:transparent;transition:all .12s}
+.lg-chk i svg{width:12px;height:12px;stroke-width:3.4}
+.lg-chk input:checked+i{background:#f97316;border-color:#f97316;color:#fff}
+.lg-row a{font-size:12.5px;font-weight:700;color:#ea580c;text-decoration:none}
+.lg-row a:hover{text-decoration:underline}
+.lg-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;padding:15px;border-radius:14px;background:linear-gradient(135deg,#fb923c,#ea580c);color:#fff;font-size:15px;font-weight:700;font-family:inherit;box-shadow:0 16px 30px -12px rgba(234,88,12,.75)}
+.lg-btn:hover{filter:brightness(1.05);box-shadow:0 18px 34px -12px rgba(234,88,12,.9)}
+.lg-btn svg{width:18px;height:18px}
+.lg-card .err{text-align:center;min-height:18px;margin-top:10px;font-size:12.5px;font-weight:600}
+.lg-badges{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:14px}
+.lg-badges span{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;color:#7a6350;background:#fff6ee;border:1px solid #f6e3d2;border-radius:999px;padding:5px 11px}
+.lg-badges svg{width:12px;height:12px;color:#ea580c}
+.lg-terms{text-align:center;font-size:11.5px;color:#9a8270;margin-top:22px;line-height:1.5;padding:0 14px}
+.lg-power{position:absolute;right:34px;bottom:24px;font-size:11.5px;color:#9a8270}
+@media(max-width:960px){
+  #loginBox{grid-template-columns:1fr}
+  .lg-left{min-height:0;padding:22px 24px 4px}
+  .lg-hero{padding:18px 0 0}.lg-hero p,.lg-feats,.lg-foot{display:none}
+  .lg-hero h2{font-size:34px}.lg-pill{margin-bottom:14px}
+  .lg-right{padding:26px 18px 50px}
+  .lg-sys{top:auto;bottom:16px;right:16px;font-size:11px}.lg-power{display:none}
+  .lg-tilt{display:none}
+}
 
 /* ===== HOÁ ĐƠN — giữ nguyên như đã chốt, không đổi ===== */
 #orderDetailBox{display:none;position:fixed;inset:0;background:rgba(40,28,18,.55);z-index:9999;align-items:center;justify-content:center;padding:8px}
@@ -1251,11 +1318,42 @@ th.sortable i{font-style:normal;font-size:10px;color:var(--primary2)}
 </head>
 <body>
 <div id="loginBox">
-  <h1>Thuộc Cô Ba Admin</h1>
-  <p>Quản trị đơn hàng · Hội viên · Báo cáo</p>
-  <input id="pwd" type="password" placeholder="Mật khẩu admin" onkeydown="if(event.key==='Enter')login()"/>
-  <button type="button" onclick="login()">Đăng nhập</button>
-  <div id="loginErr" class="err"></div>
+  <i class="lg-blob b1"></i><i class="lg-blob b2"></i><i class="lg-blob b3"></i>
+  <div class="lg-sys"><i></i>Hệ thống đang hoạt động</div>
+  <section class="lg-left">
+    <div class="lg-brand"><div class="lg-logo" id="lgLogoSm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></div><div><b>Thuộc Cô Ba</b><span>Quản trị bán hàng</span></div></div>
+    <div class="lg-hero">
+      <div class="lg-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.6 3.1 8.2 7.5 9.5 4.4-1.3 7.5-4.9 7.5-9.5V6L12 3z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg> Khu vực quản trị nội bộ</div>
+      <h2>Cổng quản trị <em>an toàn &amp; gọn gàng.</em></h2>
+      <p>Đăng nhập để theo dõi đơn hàng, hội viên và doanh thu của Thuộc Cô Ba trên một bảng điều khiển thống nhất, cập nhật theo thời gian thực.</p>
+      <div class="lg-feats">
+        <div><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.6 3.1 8.2 7.5 9.5 4.4-1.3 7.5-4.9 7.5-9.5V6L12 3z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg></span>Bảo mật phiên<br/>đăng nhập</div>
+        <div><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7V3z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg></span>Xuất hoá đơn<br/>hàng loạt</div>
+        <div><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8"/></svg></span>Theo dõi đơn<br/>thời gian thực</div>
+      </div>
+    </div>
+    <div class="lg-foot">© 2026 Thuộc Cô Ba. Bảo lưu mọi quyền.</div>
+  </section>
+  <section class="lg-right">
+    <div class="lg-card-wrap">
+      <i class="lg-tilt"></i>
+      <form class="lg-card" onsubmit="login();return false" autocomplete="on">
+        <div class="lg-logo big" id="lgLogo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></div>
+        <h3>Thuộc Cô Ba Admin</h3>
+        <p class="lg-sub">Hệ thống quản trị đơn hàng · Hội viên · Báo cáo</p>
+        <label for="usr">Tài khoản</label>
+        <div class="lg-field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 21c.7-4 3.7-6 7.5-6s6.8 2 7.5 6"/></svg><input id="usr" type="text" placeholder="Nhập tên tài khoản" autocomplete="username"/></div>
+        <label for="pwd">Mật khẩu</label>
+        <div class="lg-field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg><input id="pwd" type="password" placeholder="Nhập mật khẩu admin" autocomplete="current-password"/><button type="button" class="lg-eye" onclick="togglePwd()" title="Hiện / ẩn mật khẩu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+        <div class="lg-row"><label class="lg-chk"><input type="checkbox" id="remember"/><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i>Ghi nhớ đăng nhập</label><a href="#" onclick="forgotPwd();return false">Quên mật khẩu?</a></div>
+        <button type="submit" class="lg-btn">Đăng nhập an toàn <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></button>
+        <div id="loginErr" class="err"></div>
+        <div class="lg-badges"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M16 7l3 3"/></svg> Phiên bảo mật</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.6 3.1 8.2 7.5 9.5 4.4-1.3 7.5-4.9 7.5-9.5V6L12 3z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg> Mã hoá HTTPS</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 21c.7-4 3.7-6 7.5-6s6.8 2 7.5 6"/></svg> Chỉ quản trị viên</span></div>
+      </form>
+      <div class="lg-terms">Bằng việc đăng nhập, bạn đồng ý sử dụng hệ thống đúng mục đích quản trị cửa hàng.</div>
+    </div>
+    <div class="lg-power">Vận hành trên Zalo Mini App</div>
+  </section>
 </div>
 <div id="app" class="layout" style="display:none">
   <aside class="sidebar">
@@ -1432,9 +1530,30 @@ function assetImg(srcFile, cls, alt, extraStyle){
 }
 var allOrders=[],rangeMode='30d',fromTs=null,toTs=null,ADMIN_PASS='thuoccoba2026';
 window._lastOrderMsg='';
-function getPwd(){return sessionStorage.getItem('admin_pwd')||''}
-function login(){var p=(document.getElementById('pwd').value||'').trim(),err=document.getElementById('loginErr');if(!p){err.textContent='Vui lòng nhập mật khẩu';return}if(p!==ADMIN_PASS){err.textContent='Sai mật khẩu';return}sessionStorage.setItem('admin_pwd',p);err.textContent='';document.getElementById('loginBox').style.display='none';document.getElementById('app').style.display='grid';setRange('30d');loadOrders()}
-function logout(){sessionStorage.removeItem('admin_pwd');location.reload()}
+function getPwd(){var p=sessionStorage.getItem('admin_pwd');if(p)return p;try{return localStorage.getItem('admin_remember')||''}catch(e){return ''}}
+function login(){
+  var p=(document.getElementById('pwd').value||'').trim(),u=(document.getElementById('usr').value||'').trim(),err=document.getElementById('loginErr');
+  if(!p){err.textContent='Vui lòng nhập mật khẩu';return}
+  if(p!==ADMIN_PASS){err.textContent='Sai mật khẩu, vui lòng thử lại';return}
+  sessionStorage.setItem('admin_pwd',p);
+  try{
+    if(document.getElementById('remember').checked)localStorage.setItem('admin_remember',p);else localStorage.removeItem('admin_remember');
+    if(u)localStorage.setItem('admin_user',u);
+  }catch(e){}
+  err.textContent='';
+  enterApp();
+}
+function enterApp(){
+  document.getElementById('loginBox').style.display='none';
+  document.getElementById('app').style.display='grid';
+  var nm='Cô Ba';try{nm=localStorage.getItem('admin_user')||nm}catch(e){}
+  var me=document.querySelector('.me span');if(me)me.textContent=nm;
+  var av=document.querySelector('.me .av');if(av)av.textContent=(nm.trim().charAt(0)||'C').toUpperCase();
+  setRange('30d');loadOrders();
+}
+function togglePwd(){var i=document.getElementById('pwd');i.type=i.type==='password'?'text':'password';i.focus()}
+function forgotPwd(){document.getElementById('loginErr').textContent='Vui lòng liên hệ chủ cửa hàng để được cấp lại mật khẩu quản trị.'}
+function logout(){sessionStorage.removeItem('admin_pwd');try{localStorage.removeItem('admin_remember')}catch(e){}location.reload()}
 function showView(v){
   ['Dash','Orders','Loyalty','Banner'].forEach(function(n){
     document.getElementById('view'+n).classList.toggle('hidden',v!==n.toLowerCase());
@@ -2120,7 +2239,9 @@ function exportCSV(){
   a.download='thuoc-co-ba-orders.csv';
   a.click();
 }
-if(getPwd()===ADMIN_PASS){document.getElementById('loginBox').style.display='none';document.getElementById('app').style.display='grid';setRange('30d');loadOrders()}
+if(getPwd()===ADMIN_PASS){enterApp()}
+(function(){try{var u=localStorage.getItem('admin_user');if(u)document.getElementById('usr').value=u}catch(e){}
+  [['lgLogo'],['lgLogoSm']].forEach(function(x){var host=document.getElementById(x[0]);if(!host)return;var im=new Image();im.alt='';im.onload=function(){host.textContent='';host.appendChild(im)};im.onerror=function(){if(!im.getAttribute('data-t')){im.setAttribute('data-t','1');im.src=GH_ASSETS+'/logo.png'}};im.src=(ASSET_BASE||'')+'/admin-assets/logo.png'})})();
 </script>
 </body>
 </html>`;
