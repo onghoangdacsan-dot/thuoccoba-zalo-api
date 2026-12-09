@@ -1295,7 +1295,7 @@ th.sortable i{font-style:normal;font-size:10px;color:var(--primary2)}
 .inv-box:last-child{
   justify-self:end;
   width:100%;
-  max-width:260px;
+  max-width:none;
   margin-left:auto;
   text-align:left;
 }
@@ -1337,10 +1337,19 @@ th.sortable i{font-style:normal;font-size:10px;color:var(--primary2)}
 .inv-table td.col-name small{display:block;margin-top:2px;font-size:10.5px;color:#64748b;font-weight:500}
 .inv-words{margin:6px 0 2px;font-size:11px;color:#475569;font-style:italic;line-height:1.4}
 .inv-words b{color:#0d2b4e;font-style:normal}
-.inv-thanks{margin:6px 0 4px;padding:7px 10px;border-radius:8px;background:#f1f5f9;border-left:3px solid #0d2b4e;font-size:11px;color:#334155;line-height:1.45}
+.inv-thanks-wrap{padding:6px 16px 12px}
+.inv-thanks{padding:9px 12px;border-radius:10px;background:#fff7ed;border:1px solid #fed7aa;border-left:4px solid #f97316;font-size:11px;color:#7c2d12;line-height:1.5;text-align:center}
+.inv-grid .inv-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:9px 12px}
+.inv-grid{align-items:stretch}
+.inv-box h4{padding-bottom:5px;margin-bottom:6px;border-bottom:1px solid #e2e8f0}
+.inv-sums{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:7px 10px;margin-top:8px}
+.inv-total{border-radius:10px;margin:8px 0 4px}
+.inv-pay{padding:2px 0}
+.inv-pay h4{padding-bottom:4px;border-bottom:2px solid #f97316;display:inline-block;margin-bottom:7px}
+.inv-table tbody tr:nth-child(even) td{background:#fafcff}
 .inv-pay .pill{display:inline-block;padding:1px 8px;border-radius:999px;background:#e0f2fe;color:#075985;font-weight:700;font-size:10.5px}
 .inv-sums{
-  margin-left:auto;width:250px;font-size:12px;margin-top:2px;
+  margin-left:auto;width:330px;font-size:12px;margin-top:2px;
 }
 .inv-sums .row{
   display:grid;grid-template-columns:1fr 92px;
@@ -2161,7 +2170,7 @@ function invoiceHTML(o){
         '<h4>Chi tiết đơn hàng</h4>'+
         '<div class="inv-row"><span class="k">Ngày đặt:</span><span class="v">'+dateStr+'</span></div>'+
         '<div class="inv-row"><span class="k">Giờ đặt:</span><span class="v">'+timeStr+'</span></div>'+
-        '<div class="inv-row"><span class="k">Thanh toán:</span><span class="v">'+escapeHtml(pmLabel)+'</span></div>'+
+        '<div class="inv-row"><span class="k">Kênh đặt:</span><span class="v">Zalo Mini App</span></div>'+
         '<div class="inv-row"><span class="k">Ghi chú:</span><span class="v">'+escapeHtml(o.note||'Không có')+'</span></div>'+
       '</div>'+
     '</div>'+
@@ -2195,7 +2204,7 @@ function invoiceHTML(o){
       assetImg('stamp.png','inv-stamp-img','Gian hàng chính hãng')+
     '</div>'+
     '</div>'+
-    '<div class="inv-thanks">Cảm ơn quý khách đã tin tưởng Thuộc Cô Ba! Vui lòng quay video khi mở hàng để được hỗ trợ đổi trả nhanh nhất. Hotline: <b>0977322861</b></div>'+
+    '<div class="inv-thanks-wrap"><div class="inv-thanks">Cảm ơn quý khách đã tin tưởng Thuộc Cô Ba! Vui lòng quay video khi mở hàng để được hỗ trợ đổi trả nhanh nhất. Hotline: <b style="white-space:nowrap">0977322861</b></div></div>'+
     '<div class="inv-legal">'+
       '<div class="certs">'+
         assetImg('boct.png','','')+
