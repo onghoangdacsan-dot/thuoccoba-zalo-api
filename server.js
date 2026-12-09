@@ -1318,28 +1318,33 @@ th.sortable i{font-style:normal;font-size:10px;color:var(--primary2)}
 }
 .inv-table th{
   text-align:left;color:#0d2b4e;font-weight:700;
-  padding:6px 4px;border-bottom:2px solid #0d2b4e;font-size:11.5px;
-  white-space:nowrap;
+  padding:6px 4px;border-bottom:2px solid #0d2b4e;font-size:11px;
+  letter-spacing:.2px;text-transform:uppercase;white-space:nowrap;overflow:hidden;
 }
-.inv-table th.col-name{width:auto}
-.inv-table th.col-qty{width:68px;text-align:center}
-.inv-table th.col-price{width:88px;text-align:right}
-.inv-table th.col-w{width:84px;text-align:center}
+.inv-table th.col-stt{width:30px;text-align:center}
+.inv-table th.col-qty{width:44px;text-align:center}
+.inv-table th.col-unit{width:82px;text-align:right}
+.inv-table th.col-price{width:92px;text-align:right}
 .inv-table td{
-  padding:6px 4px;border-bottom:1px solid #e2e8f0;color:#1e293b;
-  vertical-align:middle;
+  padding:7px 4px;border-bottom:1px solid #e2e8f0;color:#1e293b;
+  vertical-align:top;
 }
-.inv-table td.col-qty{text-align:center;font-weight:600}
-.inv-table td.col-price{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
-.inv-table td.col-w{text-align:center;color:#64748b}
-.inv-table td.col-name{word-break:break-word}
-
+.inv-table td.col-stt{text-align:center;color:#94a3b8;font-weight:600}
+.inv-table td.col-qty{text-align:center;font-weight:700}
+.inv-table td.col-unit{text-align:right;color:#475569;font-variant-numeric:tabular-nums}
+.inv-table td.col-price{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+.inv-table td.col-name{word-break:break-word;line-height:1.35;font-weight:600}
+.inv-table td.col-name small{display:block;margin-top:2px;font-size:10.5px;color:#64748b;font-weight:500}
+.inv-words{margin:6px 0 2px;font-size:11px;color:#475569;font-style:italic;line-height:1.4}
+.inv-words b{color:#0d2b4e;font-style:normal}
+.inv-thanks{margin:6px 0 4px;padding:7px 10px;border-radius:8px;background:#f1f5f9;border-left:3px solid #0d2b4e;font-size:11px;color:#334155;line-height:1.45}
+.inv-pay .pill{display:inline-block;padding:1px 8px;border-radius:999px;background:#e0f2fe;color:#075985;font-weight:700;font-size:10.5px}
 .inv-sums{
-  margin-left:auto;width:220px;font-size:12px;margin-top:2px;
+  margin-left:auto;width:250px;font-size:12px;margin-top:2px;
 }
 .inv-sums .row{
-  display:grid;grid-template-columns:1fr 88px;
-  gap:4px;padding:1px 0;color:#475569;align-items:center;
+  display:grid;grid-template-columns:1fr 92px;
+  gap:4px;padding:2px 0;color:#475569;align-items:center;
 }
 .inv-sums .row span:last-child,
 .inv-sums .row b{
@@ -1423,9 +1428,8 @@ th.sortable i{font-style:normal;font-size:10px;color:var(--primary2)}
 }
 .inv-legal-row .legal-text{text-align:center;width:100%}
 .inv-legal .legal-addr{
-  white-space:nowrap;
+  white-space:normal;
   font-size:9.5px;
-  overflow:hidden;text-overflow:ellipsis;
   max-width:100%;
 }
 .inv-qr-wrap{
@@ -2099,16 +2103,36 @@ function invoiceHTML(o){
         ? '<div class="row inv-voucher"><span>Miễn phí vận chuyển đơn từ 500.000đ</span><span style="color:#16a34a">-0đ</span></div>'
         : '');
 
-  var rows=items.length?items.map(function(i){
-    var line=Number(i.price||0)*Number(i.quantity||1);
-    var weight=i.weight||i.unit||'—';
+  var totalQty=0;
+  var rows=items.length?items.map(function(i,idx){
+    var q=Number(i.quantity||1);totalQty+=q;
+    var unit=Number(i.price||0),line=unit*q;
+    var weight=i.weight||i.unit||'';
     return '<tr>'+
-      '<td class="col-name">'+escapeHtml(i.name||'Sản phẩm')+'</td>'+
-      '<td class="col-qty">'+(i.quantity||1)+'</td>'+
+      '<td class="col-stt">'+(idx+1)+'</td>'+
+      '<td class="col-name">'+escapeHtml(i.name||'Sản phẩm')+(weight?'<small>Quy cách: '+escapeHtml(String(weight))+'</small>':'')+'</td>'+
+      '<td class="col-qty">'+q+'</td>'+
+      '<td class="col-unit">'+money(unit)+'đ</td>'+
       '<td class="col-price">'+money(line)+'đ</td>'+
-      '<td class="col-w">'+escapeHtml(String(weight))+'</td>'+
     '</tr>';
-  }).join(''):'<tr><td colspan="4" style="color:#888;text-align:center">Không có sản phẩm</td></tr>';
+  }).join(''):'<tr><td colspan="5" style="color:#888;text-align:center">Không có sản phẩm</td></tr>';
+  var pm=o.paymentMethod||'COD';
+  var pmLabel=(pm==='COD')?'Thanh toán khi nhận hàng (COD)':String(pm);
+  var track=o.trackingCode||o.billCode||o.jntBillCode||o.trackingNumber||'';
+  var viW=['không','một','hai','ba','bốn','năm','sáu','bảy','tám','chín'];
+  function w3(n,full){var t=Math.floor(n/100),c=Math.floor(n%100/10),d=n%10,r='';
+    if(t>0||full){r+=viW[t]+' trăm'}
+    if(c>1){r+=(r?' ':'')+viW[c]+' mươi';if(d===1)r+=' mốt';else if(d===5)r+=' lăm';else if(d>0)r+=' '+viW[d]}
+    else if(c===1){r+=(r?' ':'')+'mười';if(d===5)r+=' lăm';else if(d>0)r+=' '+viW[d]}
+    else if(d>0){if(r||full)r+=' lẻ';r+=(r?' ':'')+viW[d]}
+    return r}
+  function moneyWords(n){n=Math.round(Math.abs(Number(n)||0));if(!n)return 'Không đồng';
+    var u=['',' nghìn',' triệu',' tỷ'],gs=[];
+    while(n>0){gs.push(n%1000);n=Math.floor(n/1000)}
+    var out=[];
+    for(var i=gs.length-1;i>=0;i--){if(gs[i]>0)out.push(w3(gs[i],i<gs.length-1)+u[i])}
+    var r=out.join(' ');
+    return r.charAt(0).toUpperCase()+r.slice(1)+' đồng'}
 
   return assetImg('pattern.png','inv-pattern','')+
     '<div class="inv-body">'+
@@ -2129,44 +2153,49 @@ function invoiceHTML(o){
     '<div class="inv-grid">'+
       '<div class="inv-box">'+
         '<h4>Thông tin khách hàng</h4>'+
-        '<div class="inv-row"><span class="k">Địa chỉ:</span><span class="v">'+escapeHtml(s.address||'—')+'</span></div>'+
-        '<div class="inv-row"><span class="k">Số điện thoại:</span><span class="v">'+escapeHtml(s.phone||'—')+'</span></div>'+
         '<div class="inv-row"><span class="k">Họ &amp; tên:</span><span class="v">'+escapeHtml(s.fullName||'—')+'</span></div>'+
+        '<div class="inv-row"><span class="k">Số điện thoại:</span><span class="v">'+escapeHtml(s.phone||'—')+'</span></div>'+
+        '<div class="inv-row"><span class="k">Địa chỉ nhận:</span><span class="v">'+escapeHtml(s.address||'—')+'</span></div>'+
       '</div>'+
       '<div class="inv-box">'+
         '<h4>Chi tiết đơn hàng</h4>'+
-        '<div class="inv-row"><span class="k">Thời gian đặt:</span><span class="v">'+timeStr+'</span></div>'+
-        '<div class="inv-row"><span class="k">Ngày/tháng/năm:</span><span class="v">'+dateStr+'</span></div>'+
-        '<div class="inv-row"><span class="k">Ghi chú từ khách:</span><span class="v">'+escapeHtml(o.note||'—')+'</span></div>'+
+        '<div class="inv-row"><span class="k">Ngày đặt:</span><span class="v">'+dateStr+'</span></div>'+
+        '<div class="inv-row"><span class="k">Giờ đặt:</span><span class="v">'+timeStr+'</span></div>'+
+        '<div class="inv-row"><span class="k">Thanh toán:</span><span class="v">'+escapeHtml(pmLabel)+'</span></div>'+
+        '<div class="inv-row"><span class="k">Ghi chú:</span><span class="v">'+escapeHtml(o.note||'Không có')+'</span></div>'+
       '</div>'+
     '</div>'+
     '<table class="inv-table">'+
       '<thead><tr>'+
-        '<th class="col-name">Danh sách sản phẩm</th>'+
-        '<th class="col-qty">Số lượng</th>'+
-        '<th class="col-price">Giá</th>'+
-        '<th class="col-w">Trọng lượng</th>'+
+        '<th class="col-stt">STT</th>'+
+        '<th class="col-name">Sản phẩm</th>'+
+        '<th class="col-qty">SL</th>'+
+        '<th class="col-unit">Đơn giá</th>'+
+        '<th class="col-price">Thành tiền</th>'+
       '</tr></thead>'+
       '<tbody>'+rows+'</tbody>'+
     '</table>'+
     '<div class="inv-sums">'+
-      '<div class="row"><span>Tổng giá trị đơn</span><span>'+money(sub)+'đ</span></div>'+
+      '<div class="row"><span>Tạm tính ('+totalQty+' sản phẩm)</span><span>'+money(sub)+'đ</span></div>'+
       '<div class="row"><span>Phí vận chuyển</span><span>'+money(ship)+'đ</span></div>'+
       voucherRow+
     '</div>'+
     '<div class="inv-total">'+
       '<span>Tổng thanh toán</span><span>'+money(total)+'đ</span>'+
     '</div>'+
+    '<div class="inv-words">Bằng chữ: <b>'+moneyWords(total)+'</b></div>'+
     '<div class="inv-bottom">'+
       '<div class="inv-pay">'+
-        '<h4>Payment Information</h4>'+
+        '<h4>Thông tin thanh toán &amp; vận chuyển</h4>'+
         '<p>Mã đơn hàng: <b>'+escapeHtml(o.id)+'</b></p>'+
-        '<p>Đơn vị vận chuyển: J&amp;T Express</p>'+
+        '<p>Hình thức: <span class="pill">'+escapeHtml(pm==='COD'?'COD – thu tiền khi nhận':pmLabel)+'</span></p>'+
+        '<p>Đơn vị vận chuyển: J&amp;T Express'+(track?' · Mã vận đơn: <b>'+escapeHtml(String(track))+'</b>':'')+'</p>'+
         '<p>Tình trạng đơn hàng: <b>'+escapeHtml(statusLabel)+'</b></p>'+
       '</div>'+
       assetImg('stamp.png','inv-stamp-img','Gian hàng chính hãng')+
     '</div>'+
     '</div>'+
+    '<div class="inv-thanks">Cảm ơn quý khách đã tin tưởng Thuộc Cô Ba! Vui lòng quay video khi mở hàng để được hỗ trợ đổi trả nhanh nhất. Hotline: <b>0977322861</b></div>'+
     '<div class="inv-legal">'+
       '<div class="certs">'+
         assetImg('boct.png','','')+
