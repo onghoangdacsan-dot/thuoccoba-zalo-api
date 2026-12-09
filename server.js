@@ -1392,17 +1392,17 @@ th.sortable i{font-style:normal;font-size:10px;color:var(--primary2)}
 .inv-legal > *{position:relative;z-index:1}
 .inv-legal .certs{
   display:flex;align-items:center;justify-content:center;
-  gap:8px;flex-wrap:nowrap;margin:0 auto 10px;max-width:100%;
+  gap:8px;flex-wrap:nowrap;margin:0 auto 12px;max-width:100%;
 }
 .inv-legal .certs img{
-  height:32px;width:auto;object-fit:contain;
-  max-width:90px;
-  background:#fff;
-  border:2px solid #2a2a2a;
+  box-sizing:border-box;flex:0 0 auto;
+  width:84px;height:44px;
+  object-fit:contain;display:block;
+  padding:7px 12px;
+  background:linear-gradient(180deg,#ffffff 0%,#f1f5fa 100%);
+  border:1.5px solid rgba(255,255,255,.95);
   border-radius:999px;
-  padding:6px 18px;
-  box-shadow:0 2px 0 #1a1a1a, 0 3px 6px rgba(0,0,0,.25);
-  box-sizing:content-box;
+  box-shadow:0 0 0 1.5px rgba(212,175,55,.75),0 5px 12px rgba(0,0,0,.35),inset 0 -2px 4px rgba(15,40,80,.08);
 }
 .inv-legal .legal-title{
   font-size:11px;font-weight:700;color:#fff;margin:0 0 4px;
