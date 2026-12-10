@@ -1521,6 +1521,51 @@ th.sortable i{font-style:normal;font-size:10px;color:var(--primary2)}
 #guard.min .gimg{width:52px;height:52px;cursor:pointer}#guard.min .gimg img{width:48px;height:48px}
 @media(max-width:900px){.ops-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.ops-grid{grid-template-columns:1fr}#guard{bottom:76px;right:10px;max-width:calc(100vw - 20px)}#guard .gimg{width:60px;height:60px}#guard .gimg img{width:56px;height:56px}}
+
+/* ===== Banner 3D mâm cơm Việt ===== */
+.mam{position:relative;height:196px;margin:0 0 18px;border-radius:24px;overflow:hidden;color:#fff;
+ background:radial-gradient(120% 140% at 85% 40%,#fb923c 0%,#ea580c 38%,#9a3412 72%,#5a1e0a 100%);
+ box-shadow:0 22px 44px -22px rgba(124,45,18,.75),inset 0 1px 0 rgba(255,255,255,.25);isolation:isolate}
+.mam::before{content:'';position:absolute;inset:0;z-index:0;opacity:.16;
+ background-image:radial-gradient(circle at 20% 30%,#fff 0 1.5px,transparent 2px),radial-gradient(circle at 70% 70%,#fff 0 1.5px,transparent 2px);background-size:34px 34px,46px 46px}
+.mam::after{content:'';position:absolute;top:0;bottom:0;width:38%;left:-45%;z-index:4;pointer-events:none;
+ background:linear-gradient(100deg,transparent,rgba(255,255,255,.22),transparent);transform:skewX(-18deg);animation:mamSweep 7s ease-in-out infinite}
+@keyframes mamSweep{0%,55%{left:-45%}100%{left:130%}}
+.mam-txt{position:absolute;left:34px;top:0;bottom:0;z-index:5;display:flex;flex-direction:column;justify-content:center;gap:7px;max-width:52%}
+.mam-k{font-size:11.5px;font-weight:800;letter-spacing:2.4px;text-transform:uppercase;color:#fde7c7;display:flex;align-items:center;gap:8px}
+.mam-k::before{content:'';width:26px;height:2px;border-radius:2px;background:#fde7c7}
+.mam-t{margin:0;font-size:31px;line-height:1.12;font-weight:900;letter-spacing:-.4px;text-shadow:0 3px 14px rgba(60,20,5,.45)}
+.mam-t span{background:linear-gradient(90deg,#fff7d6,#ffd27a,#fff7d6);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:mamShine 5s linear infinite}
+@keyframes mamShine{to{background-position:200% 0}}
+.mam-s{font-size:13.5px;color:#ffe9d2;opacity:.95;max-width:470px;line-height:1.45}
+.mam-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
+.mam-chips b{font-size:11.5px;font-weight:700;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(6px)}
+.mam-scene{position:absolute;right:50px;top:0;width:640px;height:100%;z-index:3;perspective:900px;perspective-origin:50% 18%}
+.mam-tilt{position:absolute;left:50%;top:50%;width:340px;height:340px;margin:-170px 0 0 -170px;transform-style:preserve-3d;
+ transform:scale(.88) rotateX(calc(58deg + var(--my,0deg))) rotateZ(var(--mx,0deg));transition:transform .25s ease-out}
+.mam-tray{position:absolute;inset:0;transform-style:preserve-3d;animation:mamSway 11s ease-in-out infinite}
+@keyframes mamSway{0%,100%{transform:rotateZ(-9deg)}50%{transform:rotateZ(9deg)}}
+.m-l{position:absolute;inset:0;border-radius:50%}
+.m-shadow{position:absolute;inset:-14px;border-radius:50%;background:radial-gradient(closest-side,rgba(40,12,2,.65),transparent);transform:translateZ(-6px);filter:blur(6px)}
+.m-top{background:conic-gradient(from 20deg,#e8b25a,#fff0b8,#c98a2e,#f6d27e,#a9701c,#f2c76a,#e8b25a)}
+.m-top::after{content:'';position:absolute;inset:11%;border-radius:50%;background:radial-gradient(circle at 40% 35%,#f7e1a3,#d9a441 60%,#b9812a);box-shadow:inset 0 0 0 3px rgba(120,70,10,.35),inset 0 6px 14px rgba(255,255,255,.35)}
+.m-dish{position:absolute;transform-style:preserve-3d;animation:mamBob 4.2s ease-in-out infinite}
+@keyframes mamBob{0%,100%{transform:translateZ(15px)}50%{transform:translateZ(22px)}}
+.m-dish .m-l{border-radius:50%}
+.m-food{position:absolute;inset:11%;border-radius:50%}
+.m-steam{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;transform:translateZ(22px) rotateX(-62deg)}
+.m-steam i{position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.85),rgba(255,255,255,0) 70%);opacity:0;animation:mamSteam 3.2s ease-in infinite}
+.m-steam i:nth-child(2){animation-delay:1s;left:-1px}.m-steam i:nth-child(3){animation-delay:2s;left:-12px}
+@keyframes mamSteam{0%{transform:translateY(0) scale(.6);opacity:0}25%{opacity:.85}100%{transform:translateY(-52px) scale(2.3);opacity:0}}
+.m-stick{position:absolute;height:4px;border-radius:3px;background:linear-gradient(#e9c58a,#8a5a22);transform:translateZ(6px);box-shadow:0 3px 3px rgba(40,12,2,.5)}
+.mam-glow{position:absolute;right:140px;top:8%;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(255,226,160,.5),transparent 65%);z-index:1;animation:mamPulse 5s ease-in-out infinite}
+@keyframes mamPulse{50%{transform:scale(1.15);opacity:.75}}
+.mam-fl{position:absolute;z-index:2;width:7px;height:11px;border-radius:50%;background:#fff3cf;opacity:0;animation:mamFloat linear infinite}
+.mam-fl.leaf{background:#bbf7a0;border-radius:0 80% 0 80%;width:10px;height:10px}
+@keyframes mamFloat{0%{transform:translateY(40px) rotate(0);opacity:0}15%{opacity:.8}100%{transform:translateY(-230px) rotate(240deg);opacity:0}}
+@media(max-width:900px){.mam-scene{transform:scale(.8);right:-110px}.mam-txt{max-width:62%}.mam-t{font-size:25px}}
+@media(max-width:640px){.mam{height:170px;border-radius:18px}.mam-txt{left:18px;max-width:80%}.mam-t{font-size:21px}.mam-s{display:none}.mam-scene{transform:scale(.55);right:-250px;opacity:.55}.mam-chips b:nth-child(3){display:none}}
+@media(prefers-reduced-motion:reduce){.mam *,.mam::after{animation:none!important}}
 </style>
 </head>
 <body>
@@ -1602,6 +1647,16 @@ th.sortable i{font-style:normal;font-size:10px;color:var(--primary2)}
     <div class="content">
 
     <div id="viewDash">
+      <div class="mam" id="mam">
+        <div class="mam-glow"></div>
+        <div class="mam-txt">
+          <div class="mam-k" id="mamK">Mâm cơm gia đình Việt</div>
+          <h2 class="mam-t">Bữa cơm sum vầy,<br><span>đậm đà hương vị Tam Quan</span></h2>
+          <div class="mam-s">Từng hũ mắm ruốc Thuộc Cô Ba gói trọn hơi ấm gian bếp Việt đến mọi mâm cơm gia đình.</div>
+          <div class="mam-chips" id="mamChips"></div>
+        </div>
+        <div class="mam-scene"><div class="mam-tilt" id="mamTilt"><div class="mam-tray" id="mamTray"></div></div></div>
+      </div>
       <div class="grid2">
         <div class="card hero" id="ovHero"></div>
         <div class="card" id="ovCal"></div>
@@ -2481,6 +2536,48 @@ function exportCSV(){
   a.click();
 }
 
+
+function buildMam(){
+  var tray=document.getElementById('mamTray'),box=document.getElementById('mam');
+  if(!tray||!box||tray.firstChild)return;
+  function layers(n,side,top,extra){var h='';for(var k=0;k<n;k++){h+='<div class="m-l" style="transform:translateZ('+(k*1.6)+'px);background:'+(k<n-1?side:top)+'"></div>'}return h+(extra||'')}
+  var html='<div class="m-shadow"></div>';
+  html+=layers(8,'linear-gradient(#8a5a1a,#5a360c)','','')+'<div class="m-l m-top" style="transform:translateZ(13px)"></div>';
+  var steam='<div class="m-steam"><i></i><i></i><i></i></div>';
+  var rim='linear-gradient(#f4ece0,#cfc3ae)';
+  var rimTop='radial-gradient(circle at 35% 30%,#fff,#efe6d6 70%,#d8ccb6)';
+  var D=[
+   {x:116,y:104,w:108,h:108,d:0,food:'radial-gradient(circle at 40% 35%,#e9d37a,#c9a73c 70%)',dots:'<i style="left:30%;top:28%;background:#7bbf4a"></i><i style="left:58%;top:40%;background:#e2532c"></i><i style="left:40%;top:62%;background:#7bbf4a"></i><i style="left:66%;top:66%;background:#e2532c"></i><i style="left:24%;top:54%;background:#e2532c"></i>',steam:1},
+   {x:250,y:90,w:66,h:66,d:.6,food:'radial-gradient(circle at 40% 30%,#fff,#f1ece0 75%)',dots:'',steam:1},
+   {x:230,y:174,w:62,h:62,d:1.1,food:'radial-gradient(circle at 40% 30%,#fff,#f1ece0 75%)',dots:'',steam:1},
+   {x:12,y:98,w:102,h:70,d:1.6,food:'radial-gradient(ellipse at 40% 40%,#8b4a1e,#4b230c 75%)',dots:'<u style="left:18%;top:30%;width:60%;height:34%;background:#a55c2a;transform:rotate(-12deg)"></u>',steam:1,oval:1},
+   {x:118,y:18,w:84,h:84,d:2.2,food:'radial-gradient(circle at 40% 35%,#9ad65c,#3f8f2a 78%)',dots:'<i style="left:30%;top:30%;background:#c8f08f"></i><i style="left:58%;top:50%;background:#c8f08f"></i><i style="left:36%;top:62%;background:#c8f08f"></i>',steam:0},
+   {x:222,y:18,w:72,h:72,d:2.8,food:'radial-gradient(circle at 40% 35%,#ffc4b3,#e8836a 78%)',dots:'<u style="left:20%;top:26%;width:58%;height:20%;background:#ffe0d6;border-radius:6px"></u><u style="left:24%;top:54%;width:52%;height:20%;background:#ffd2c4;border-radius:6px"></u>',steam:0},
+   {x:118,y:228,w:52,h:52,d:3.3,food:'radial-gradient(circle at 40% 35%,#ff9a62,#d4491c 78%)',dots:'<i style="left:35%;top:35%;background:#ffd0a8"></i><i style="left:58%;top:58%;background:#ffd0a8"></i>',steam:0},
+   {x:190,y:238,w:42,h:42,d:3.8,food:'radial-gradient(circle at 40% 35%,#fff3a8,#e0b92a 78%)',dots:'',steam:0},
+   {x:36,y:188,w:56,h:56,d:4.2,food:'radial-gradient(circle at 40% 35%,#fff7dc,#ffe28a 45%,#f5b83a 46%)',dots:'',steam:0}
+  ];
+  D.forEach(function(o){
+    var br=o.oval?'50%':'50%';
+    var inner=layers(5,rim,rimTop,'');
+    inner+='<div class="m-food" style="transform:translateZ(8.5px);background:'+o.food+'">'+o.dots+'</div>';
+    html+='<div class="m-dish" style="left:'+o.x+'px;top:'+o.y+'px;width:'+o.w+'px;height:'+o.h+'px;animation-delay:-'+o.d+'s;transform:translateZ(14px)">'+inner+(o.steam?steam:'')+'</div>';
+  });
+  html+='<div class="m-stick" style="left:70px;top:296px;width:120px;transform:translateZ(16px) rotate(-8deg)"></div><div class="m-stick" style="left:74px;top:306px;width:120px;transform:translateZ(16px) rotate(-5deg)"></div>';
+  tray.innerHTML=html;
+  var st=document.createElement('style');st.textContent='.m-food i,.m-food u{position:absolute;width:11px;height:11px;border-radius:50%;display:block;text-decoration:none}.m-food u{border-radius:50%}';document.head.appendChild(st);
+  for(var i=0;i<14;i++){var f=document.createElement('span');f.className='mam-fl'+(i%3===0?' leaf':'');
+    f.style.left=(8+Math.random()*84)+'%';f.style.top=(55+Math.random()*40)+'%';f.style.animationDuration=(6+Math.random()*6)+'s';f.style.animationDelay='-'+(Math.random()*8)+'s';box.appendChild(f)}
+  var tilt=document.getElementById('mamTilt');
+  box.addEventListener('mousemove',function(e){var r=box.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;
+    tilt.style.setProperty('--mx',(px*16)+'deg');tilt.style.setProperty('--my',(-py*10)+'deg')});
+  box.addEventListener('mouseleave',function(){tilt.style.setProperty('--mx','0deg');tilt.style.setProperty('--my','0deg')});
+  var now=new Date(),h=now.getHours();
+  var g=h<11?'Chào buổi sáng':h<14?'Chúc buổi trưa ngon miệng':h<18?'Chào buổi chiều':'Chào buổi tối';
+  var dn=['Chủ nhật','Thứ hai','Thứ ba','Thứ tư','Thứ năm','Thứ sáu','Thứ bảy'];
+  document.getElementById('mamChips').innerHTML='<b>'+g+', Cô Ba</b><b>'+dn[now.getDay()]+', '+now.getDate()+'/'+(now.getMonth()+1)+'/'+now.getFullYear()+'</b><b>Đặc sản Tam Quan</b>';
+}
+buildMam();
 function startFireworks(ms){
   var cv=document.getElementById('fwCanvas');if(!cv)return;
   var ctx=cv.getContext('2d');if(!ctx)return;
