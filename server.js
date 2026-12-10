@@ -1295,7 +1295,7 @@ th.sortable i{font-style:normal;font-size:10px;color:var(--primary2)}
 .inv-box:last-child{
   justify-self:end;
   width:100%;
-  max-width:none;
+  max-width:260px;
   margin-left:auto;
   text-align:left;
 }
@@ -1339,14 +1339,6 @@ th.sortable i{font-style:normal;font-size:10px;color:var(--primary2)}
 .inv-words b{color:#0d2b4e;font-style:normal}
 .inv-thanks-wrap{padding:6px 16px 12px}
 .inv-thanks{padding:9px 12px;border-radius:10px;background:#fff7ed;border:1px solid #fed7aa;border-left:4px solid #f97316;font-size:11px;color:#7c2d12;line-height:1.5;text-align:center}
-.inv-grid .inv-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:9px 12px}
-.inv-grid{align-items:stretch}
-.inv-box h4{padding-bottom:5px;margin-bottom:6px;border-bottom:1px solid #e2e8f0}
-.inv-sums{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:7px 10px;margin-top:8px}
-.inv-total{border-radius:10px;margin:8px 0 4px}
-.inv-pay{padding:2px 0}
-.inv-pay h4{padding-bottom:4px;border-bottom:2px solid #f97316;display:inline-block;margin-bottom:7px}
-.inv-table tbody tr:nth-child(even) td{background:#fafcff}
 .inv-pay .pill{display:inline-block;padding:1px 8px;border-radius:999px;background:#e0f2fe;color:#075985;font-weight:700;font-size:10.5px}
 .inv-sums{
   margin-left:auto;width:330px;font-size:12px;margin-top:2px;
