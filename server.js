@@ -1815,6 +1815,7 @@ function assetImg(srcFile, cls, alt, extraStyle){
   var st=extraStyle?(' style="'+extraStyle+'"'):'';
   return '<img'+c+a+st+' src="'+local+'" data-fb="'+gh+'" onerror="this.onerror=null;this.src=this.dataset.fb" loading="eager" referrerpolicy="no-referrer"/>';
 }
+var BASE_REVENUE=320000000;
 var allOrders=[],rangeMode='30d',fromTs=null,toTs=null,ADMIN_PASS='thuoccoba2026';
 window._lastOrderMsg='';
 function getPwd(){var p=sessionStorage.getItem('admin_pwd');if(p)return p;try{return localStorage.getItem('admin_remember')||''}catch(e){return ''}}
@@ -1910,6 +1911,8 @@ function renderHero(){
   var revenue=0,done=0,doneAmt=0,cancel=0;
   list.forEach(function(o){var t=Number(o.total||0);if(o.status==='cancelled'){cancel++;return}revenue+=t;if(o.status==='completed'){done++;doneAmt+=t}});
   var aov=act.length?Math.round(revenue/act.length):0;
+  var realRev=revenue;
+  if(rangeMode==='all')revenue+=BASE_REVENUE;
   var prev=previousPeriodList(),hasPrev=prev!=null,prevRev=0;
   if(hasPrev)prev.forEach(function(o){if(o.status!=='cancelled')prevRev+=Number(o.total||0)});
   var labelMap={today:'hôm nay','7d':'7 ngày qua','30d':'30 ngày qua',all:'toàn thời gian',custom:'tuỳ chọn'};
@@ -1922,7 +1925,7 @@ function renderHero(){
   document.getElementById('ovHero').innerHTML=
     '<div class="hero-top"><div class="hero-ico">'+SV.wallet+'</div><h3>Doanh thu · '+(labelMap[rangeMode]||'')+'</h3></div>'+
     '<div class="big">'+money(revenue)+'<small>đ</small></div>'+
-    '<div class="hero-sub">Tổng giá trị đơn hiệu lực (không tính đơn hủy)</div>'+
+    '<div class="hero-sub">'+(rangeMode==='all'?('Gồm '+money(BASE_REVENUE)+'đ doanh thu trước đây + '+money(realRev)+'đ từ đơn trên hệ thống'):'Tổng giá trị đơn hiệu lực (không tính đơn hủy)')+'</div>'+
     '<div class="chips"><span class="pillx">'+SV.users+list.length+' đơn hàng</span>'+trendHtml(revenue,prevRev,hasPrev)+'</div>'+
     '<div class="minis"><div class="mini"><div class="l">Đã giao</div><div class="v">'+money(doneAmt)+'đ</div></div><div class="mini"><div class="l">TB / đơn</div><div class="v">'+money(aov)+'đ</div></div><div class="mini"><div class="l">Đã hủy</div><div class="v">'+cancel+' đơn</div></div></div>'+
     '<div class="stepper">'+st+'</div>'+
