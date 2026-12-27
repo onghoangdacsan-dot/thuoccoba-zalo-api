@@ -164,10 +164,18 @@ async function initDB() {
       "Database PostgreSQL sẵn sàng (orders, customers, points_history, redemptions)."
     );
   } catch (err) {
-    console.error("Lỗi initDB:", err);
+    console.error("Lỗi initDB (sẽ thử lại sau 30 giây):", err.message);
+    setTimeout(initDB, 30000);
   }
 }
 initDB();
+
+// Giữ cho cơ sở dữ liệu (Neon) không bị lưu trữ/ngủ đông vì không hoạt động
+if (pool) {
+  setInterval(() => {
+    pool.query("SELECT 1").catch((e) => console.error("keep-alive DB:", e.message));
+  }, 6 * 60 * 60 * 1000);
+}
 
 function normalizePhone(p) {
   let s = String(p || "").replace(/\D/g, "");
@@ -284,15 +292,15 @@ app.post("/api/orders", async (req, res) => {
 });
 
 app.get("/api/orders", async (req, res) => {
-  if (!pool) return res.json([]);
+  if (!pool) return res.status(503).json({ error: "Chưa cấu hình DATABASE_URL" });
   try {
     const result = await pool.query(
       "SELECT data FROM orders ORDER BY created_at DESC"
     );
     res.json(result.rows.map((r) => r.data));
   } catch (err) {
-    console.error(err);
-    res.status(500).json({ error: "Cannot get orders" });
+    console.error("GET /api/orders:", err.message);
+    res.status(503).json({ error: "Không đọc được cơ sở dữ liệu" });
   }
 });
 
@@ -2521,7 +2529,7 @@ function copySelectedMsgs(){
 }
 async function loadOrders(silent){
   try{
-    var res=await fetch('/api/orders');var data=await res.json();if(!Array.isArray(data))data=[];
+    var res=await fetch('/api/orders');var data=await res.json();var lu=document.getElementById('lastUpdated');if(!res.ok||!Array.isArray(data)){lu.textContent='⚠ Không kết nối được cơ sở dữ liệu ('+((data&&data.error)||'lỗi máy chủ')+') · '+new Date().toLocaleTimeString('vi-VN');lu.style.color='#dc2626';lu.style.fontWeight='700';return}lu.style.color='';lu.style.fontWeight='';
     var prev=window._ids||null;allOrders=data;
     var ids={};data.forEach(function(o){ids[o.id]=1});
     if(prev){var nn=0;data.forEach(function(o){if(!prev[o.id])nn++});if(nn>0)toast('🔔 Có '+nn+' đơn mới!')}
