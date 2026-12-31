@@ -546,7 +546,8 @@ app.post("/api/create-mac", (req, res) => {
   }
 });
 
-app.post("/api/zalo-notify", async (req, res) => {
+app.post(["/api/zalo-notify", "/api/zalo-callback"], async (req, res) => {
+  console.log("Zalo Notify nhận:", JSON.stringify((req.body && req.body.data) || {}).slice(0, 300));
   if (!pool) return res.json({ returnCode: 0, returnMessage: "No database" });
   try {
     const { data, mac } = req.body || {};
@@ -596,9 +597,6 @@ app.post("/api/zalo-notify", async (req, res) => {
   }
 });
 
-app.post("/api/zalo-callback", (req, res) => {
-  res.json({ returnCode: 1, returnMessage: "Success" });
-});
 
 
 // ===== Đăng nhập SSO (GitHub / Zalo OA) + token phiên =====
