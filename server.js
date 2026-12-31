@@ -556,12 +556,25 @@ app.post(["/api/zalo-notify", "/api/zalo-callback"], async (req, res) => {
     const { appId, orderId, method, extradata, resultCode } = data;
     const str = "appId=" + appId + "&orderId=" + orderId + "&method=" + method;
     if (CryptoJS.HmacSHA256(str, PRIVATE_KEY).toString() !== mac) {
+      console.warn("Zalo Notify: sai mac, đơn Zalo", orderId);
       return res.json({ returnCode: 0, returnMessage: "Invalid mac" });
     }
     try {
-      const extra =
-        typeof extradata === "string" ? JSON.parse(extradata) : extradata;
+      // extradata có thể là JSON thường hoặc chuỗi đã mã hoá URL (%7B%22orderId...)
+      let extra = extradata;
+      if (typeof extra === "string") {
+        try {
+          extra = JSON.parse(extra);
+        } catch (e1) {
+          try {
+            extra = JSON.parse(decodeURIComponent(extra));
+          } catch (e2) {
+            extra = null;
+          }
+        }
+      }
       const myOrderId = extra && extra.orderId;
+      if (!myOrderId) console.warn("Zalo Notify: không đọc được extradata/orderId");
       if (myOrderId) {
         const result = await pool.query(
           "SELECT data FROM orders WHERE id = $1",
@@ -588,9 +601,13 @@ app.post(["/api/zalo-notify", "/api/zalo-callback"], async (req, res) => {
               [order, "preparing", myOrderId]
             );
           }
+        } else {
+          console.warn("Zalo Notify: không tìm thấy đơn", myOrderId);
         }
       }
-    } catch (e) {}
+    } catch (e) {
+      console.error("zalo-notify lỗi xử lý:", e);
+    }
     return res.json({ returnCode: 1, returnMessage: "Success" });
   } catch (err) {
     return res.json({ returnCode: 0, returnMessage: "Error" });
